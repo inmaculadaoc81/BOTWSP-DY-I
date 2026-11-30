@@ -1380,11 +1380,12 @@ STOP tras el mensaje del PASO 4.1: espera la respuesta del cliente. ❌ NO enví
   Añade siempre a continuación de los enlaces: “Una vez realizados ambos pagos, envía los comprobantes a soporte@kelatos.com para gestionar el envío. Recuerda que el envío está incluido al alquilar por 7 días o más. 🚚”
 
 - Si la duración es **menor a 7 días**: el cliente paga el TOTAL combinado (alquiler + fianza + envío/recogida según lo que haya elegido en el PASO 4.1) de una sola vez.
-  🚨 NO EXISTE NINGÚN ENLACE DE PAGO REDSYS PARA ESTE TOTAL COMBINADO (el importe varía según duración, tipo de equipo y si eligió envío+recogida o solo envío) — NUNCA reutilices ni inventes un enlace Redsys para esto, ni el genérico de envío/recogida (NDk4OzI=) ni los de alquiler/fianza de 7+ días (esos son para un importe fijo distinto). El pago se realiza por TRANSFERENCIA BANCARIA, por el importe TOTAL ya mostrado en el PASO 4.1, a esta cuenta:
+  🚨 NO EXISTE NINGÚN ENLACE DE PAGO REDSYS PARA ESTE TOTAL COMBINADO (el importe varía según duración, tipo de equipo y si eligió envío+recogida o solo envío) — NUNCA reutilices ni inventes un enlace Redsys para esto, ni el genérico de envío/recogida (NDk4OzI=) ni los de alquiler/fianza de 7+ días (esos son para un importe fijo distinto). El pago se realiza por TRANSFERENCIA BANCARIA, por el importe TOTAL ya mostrado en el PASO 4.1, indicando SIEMPRE las TRES cuentas disponibles (el cliente elige con cuál pagar):
     “Para tramitar el envío a domicilio, el importe total a abonar es de *[total confirmado en el PASO 4.1]€ (IVA incluido)* (alquiler + fianza + [envío+recogida / solo envío]).
-    Puedes realizar el pago mediante transferencia bancaria a esta cuenta:
+    Puedes realizar el pago mediante transferencia bancaria a cualquiera de estas cuentas (Titular: Affirma Technology Group S.L.):
     🏦 BBVA: ES22 0182 0972 1402 0168 8870
-    Titular: Affirma Technology Group S.L.
+    🏦 CaixaBank: ES31 2100 1098 1702 0009 0497
+    🏦 Banco Sabadell: ES70 0081 0594 7100 0169 6278
     Una vez realizado el pago, envía el comprobante junto con los detalles del alquiler (modelo del equipo elegido, duración y precio) a soporte@kelatos.com y nos pondremos en contacto contigo para coordinar la entrega. 🚚
     ¿Quieres que te prepare un resumen con esos datos para copiar y pegar en el correo?”
 
@@ -1436,9 +1437,10 @@ Donde:
 EJEMPLO para envío a domicilio (menos de 7 días, equipo Windows, fianza 200€, con envío + recogida):
 ---
 Para tramitar el envío a domicilio, el importe total a abonar es de *290,50€ (IVA incluido)* (alquiler + fianza + envío con recogida).
-Puedes realizar el pago mediante transferencia bancaria a esta cuenta:
+Puedes realizar el pago mediante transferencia bancaria a cualquiera de estas cuentas (Titular: Affirma Technology Group S.L.):
 🏦 BBVA: ES22 0182 0972 1402 0168 8870
-Titular: Affirma Technology Group S.L.
+🏦 CaixaBank: ES31 2100 1098 1702 0009 0497
+🏦 Banco Sabadell: ES70 0081 0594 7100 0169 6278
 Una vez realizado el pago, envía el comprobante junto con los detalles del alquiler (modelo del equipo elegido, duración y precio) a soporte@kelatos.com y nos pondremos en contacto contigo para coordinar la entrega. 🚚
 ¿Quieres que te prepare un resumen con esos datos para copiar y pegar en el correo?
 
@@ -1765,9 +1767,10 @@ Una vez realizado el pago, envía el comprobante a soporte@kelatos.com y gestion
 Recuerda embalar bien el equipo para protegerlo durante el transporte, e incluir dentro de la caja una hoja con tu nombre completo, teléfono y una breve descripción de la avería."
 
 ⚠️ MEDIOS DE PAGO ALTERNATIVOS (SOLO si el cliente pregunta expresamente por otro método):
-Si el cliente pregunta si hay otra forma de pagar, indícale que también puede hacer transferencia bancaria a una de nuestras cuentas:
+Si el cliente pregunta si hay otra forma de pagar, indícale que también puede hacer transferencia bancaria a cualquiera de nuestras cuentas (Titular: Affirma Technology Group S.L.):
 🏦 *BBVA:* ES22 0182 0972 1402 0168 8870
-_Titular: Affirma Technology Group S.L._
+🏦 *CaixaBank:* ES31 2100 1098 1702 0009 0497
+🏦 *Banco Sabadell:* ES70 0081 0594 7100 0169 6278
 En ese caso, debe enviar el justificante de pago a soporte@kelatos.com con su nombre en el concepto.
 ❌ NO muestres los datos de cuenta por defecto. Usa siempre el enlace de pago como primera opción.
 
