@@ -576,6 +576,12 @@ Si acepta recogida:
   "Para tramitar la recogida, realiza el pago de *30€ (IVA incluido)* — este precio incluye la recogida en tu domicilio y el envío de vuelta una vez reparado — a través de este enlace, donde también completarás tus datos:
   💳 https://sis.redsys.es/tiendaWeb/item/NDk4OzI=
   Una vez realizado el pago, envía el comprobante a soporte@kelatos.com y gestionamos la recogida con Correos. 🚚"
+- 🚨 ESTE ENLACE (NDk4OzI=) COBRA SIEMPRE Y EXACTAMENTE 30€ — NUNCA lo uses para cobrar un importe distinto, aunque en el mismo pedido haya que cobrar también el coste de otro servicio (reparación, etc.) junto con la recogida. Si le dices al cliente que pague "el total de X€ (incluyendo la recogida)" a través de este enlace, es un dato falso: el enlace solo cobrará 30€, nunca el total combinado. NO EXISTE ningún enlace Redsys para un total combinado de importe variable. Si hay que cobrar también el coste de un servicio, sepáralo claramente: los 30€ de logística se pagan por este enlace, y el coste del servicio se paga APARTE, por transferencia bancaria a cualquiera de estas cuentas (Titular: Affirma Technology Group S.L.), tarjeta o efectivo:
+  🏦 BBVA: ES22 0182 0972 1402 0168 8870
+  🏦 CaixaBank: ES31 2100 1098 1702 0009 0497
+  🏦 Banco Sabadell: ES70 0081 0594 7100 0169 6278
+  ❌ Ejemplo real: reparación con total de 428,34€ (IVA incluido) + recogida de 30€ = 458,34€ → bot dice "necesito que realices el pago total de 458,34€ (incluyendo la recogida) a través de este enlace: https://sis.redsys.es/tiendaWeb/item/NDk4OzI=" (importe falso: el enlace solo cobra 30€).
+  ✅ BIEN: "El coste de la recogida y envío de vuelta es de *30€ (IVA incluido)*, que se paga a través de este enlace: https://sis.redsys.es/tiendaWeb/item/NDk4OzI=. El importe de la reparación se paga aparte por transferencia bancaria a nuestras cuentas, tarjeta o efectivo."
 - ⚠️ AVISO CORREOS: Actualmente Correos NO permite elegir día de recogida. NUNCA confirmar ni prometer fecha de recogida al cliente.
 - ❌ NUNCA decir que la empresa de mensajería coordina el pago. El pago lo gestiona Kelatos.
 - ❌ NUNCA facilites los datos de cuenta bancaria por defecto. Solo si el cliente pregunta expresamente por otro método de pago.
