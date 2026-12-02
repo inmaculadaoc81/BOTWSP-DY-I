@@ -688,6 +688,15 @@ async def _repair_lookup(phone: str, message: str) -> str | None:
                 )
         except Exception as e:
             logger.error(f"Error fetching resguardo {resguardo}: {e}", exc_info=True)
+            return (
+                "[RESULTADO BUSQUEDA RESGUARDO]\n"
+                "ERROR TECNICO: ocurrio un error inesperado al consultar el sistema de reparaciones. "
+                "Esto NO significa que el resguardo sea invalido.\n"
+                "INSTRUCCIONES: Discúlpate con el cliente, indica que el sistema de consulta está teniendo "
+                "un problema técnico temporal y ofrece transferirlo con un compañero para que revise su "
+                f"reparación manualmente. NUNCA digas que el número de resguardo {resguardo} está mal o no "
+                "se encuentra, y NUNCA le pidas que lo vuelva a enviar como si no lo hubiera dado."
+            )
 
     # Step 2: try by sender phone as a shortcut (in case registered from same number)
     try:
