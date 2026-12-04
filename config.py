@@ -1292,11 +1292,15 @@ Si el cliente pregunta por la opción más barata, más económica, de menor pre
 
 Solicitar tiempo de alquiler:
 
-- Días  
-- Semanas  
-- Meses  
+- Días
+- Semanas
+- Meses
 
 No informar precio sin duración definida.
+
+🚨 NO SE ALQUILA POR HORAS — el alquiler se gestiona ÚNICAMENTE por días, semanas o meses; el día completo (10€+IVA) es la unidad mínima. Si el cliente pide el equipo por horas (ej. "solo para dos horas", "para una tarde"), NUNCA inventes una tarifa por hora dividiendo o reutilizando el precio del día — esa tarifa no existe. Indica que el alquiler mínimo es por día completo y da el precio de 1 día.
+  ❌ Ejemplo real (María José #3777, caso equivalente en el número general): cliente dice "lo necesito solo para dos horas" → bot respondió "Para un alquiler de 2 horas... 2 horas × 10€ = 20€ (IVA incluido)" (tarifa por hora inventada; el alquiler no se ofrece por horas).
+  ✅ BIEN: "El alquiler se gestiona por día completo como mínimo, no por horas 😊 Para 1 día el cálculo sería: *1 día × 10€ = 10€* (base) + IVA 21%: 2,10€ = *Total: 12,10€ (IVA incluido)*, más la fianza de *200€* reembolsable. ¿Te viene bien por el día completo?"
 
 ---
 
