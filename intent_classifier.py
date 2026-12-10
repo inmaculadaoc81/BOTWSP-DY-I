@@ -106,6 +106,11 @@ async def classify_intent(
         '- "needs_human": true SOLO si el usuario pide EXPLICITAMENTE hablar con una persona real, '
         "un agente humano, quiere ser transferido, o expresa frustracion clara con el bot "
         "(ej: 'quiero hablar con alguien de verdad', 'pasame con una persona', 'no me entiendes'). "
+        "IMPORTANTE: marcar FALSE cuando el usuario solo indica que no habla/entiende el idioma "
+        "(ej: 'no hablo espanol', 'I don't speak Spanish', 'ik spreek geen spaans', 'je ne parle pas "
+        "espagnol'). Eso es una barrera de IDIOMA, no frustracion con el bot ('no me entiendes' en el "
+        "sentido de queja de que el bot no comprende su problema) — el bot debe seguir atendiendo en "
+        "el idioma del cliente, nunca transferir por esto.\n"
         "IMPORTANTE: NO marcar needs_human cuando el usuario describe un problema tecnico, una averia, "
         "o quiere comprar un producto/pieza. Esos casos los maneja el bot. Esto aplica AUNQUE la averia "
         "suene grave, tenga varias piezas/componentes afectados (varios vasos, varias cuchillas, disco "
