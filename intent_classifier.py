@@ -82,7 +82,16 @@ async def classify_intent(
         "Eres un clasificador para un bot de WhatsApp de un servicio técnico de reparaciones. "
         "Dado el mensaje del usuario, devuelve un JSON con estos campos:\n"
         '- "needs_repair_lookup": true si el usuario pregunta por el estado de su reparación, '
-        "seguimiento, resguardo, o un equipo que dejó para reparar.\n"
+        "seguimiento, resguardo, o un equipo que YA dejó/llevó físicamente a reparar. "
+        "IMPORTANTE: marcar FALSE cuando el usuario describe una AVERÍA NUEVA de un equipo que "
+        "TODAVÍA NO ha entregado en la tienda (no menciona resguardo, no dice que ya lo dejó/llevó, "
+        "no pregunta 'cómo va' o 'en qué estado está'), aunque pregunte si se soluciona/repara ese "
+        "problema o describa lo que leyó que podría necesitar — eso es una consulta de reparación "
+        "NUEVA (diagnóstico/presupuesto), no un seguimiento de un equipo ya entregado. "
+        "Ejemplo que es needs_repair_lookup=FALSE (y needs_prices=true): 'tengo una Dyson V11 que "
+        "parpadea la luz al encenderla, lo solucionáis? según estuve leyendo habría que cambiar la "
+        "batería' (describe una avería nueva de un equipo que aún no entregó, no pide seguimiento "
+        "ni da ningún resguardo).\n"
         '- "needs_prices": true si el usuario pregunta por precios, costes, cuánto cuesta, '
         "tarifas, presupuesto, o información de precios de reparación. "
         "También true si menciona una marca/modelo específico y pregunta qué le costaría arreglarlo, "
