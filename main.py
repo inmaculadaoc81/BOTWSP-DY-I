@@ -153,6 +153,37 @@ def _mentions_mobile_phone(text: str) -> bool:
     return bool(_MOBILE_PHONE_RE.search(normalized))
 
 
+# Cargadores de portatil/ordenador (Don Cargador): es un servicio de Kelatos,
+# pero no de este numero. Sin marca en el mensaje ("necesito un cargador para
+# un portatil") el clasificador no devuelve brand y el LLM respondia "Esa marca
+# no es algo que reparamos en Kelatos" — falso. Se intercepta en codigo para
+# derivar siempre al WhatsApp general.
+_CHARGER_RE = re.compile(
+    r"(?<!\w)(cargador|cargadores|adaptador de corriente|adaptadores de corriente|"
+    r"fuente de alimentacion|fuentes de alimentacion|transformador)(?!\w)"
+)
+_LAPTOP_RE = re.compile(
+    r"(?<!\w)(portatil|portatiles|laptop|laptops|notebook|ordenador|ordenadores|"
+    r"pc|macbook|computadora|computador)(?!\w)"
+)
+
+LAPTOP_CHARGER_RESPONSE = (
+    "¡Sí, podemos gestionarte ese cargador! 😊\n\n"
+    "Este número solo atiende Dyson, así que para eso escríbenos a nuestro "
+    "WhatsApp de atención general de Kelatos:\n"
+    f"*{KELATOS_GENERAL_WHATSAPP}*\n\n"
+    "Allí te confirman disponibilidad y precio 👍"
+)
+
+
+def _mentions_laptop_charger(text: str) -> bool:
+    normalized = unicodedata.normalize("NFKD", (text or "").lower())
+    normalized = "".join(c for c in normalized if not unicodedata.combining(c))
+    if "dyson" in normalized:
+        return False
+    return bool(_CHARGER_RE.search(normalized) and _LAPTOP_RE.search(normalized))
+
+
 # Etiqueta que n8n añade a la conversación mientras espera la respuesta del
 # cliente a la encuesta de satisfacción. Si está presente, el bot debe
 # ignorar la respuesta para que no compitan ambos sistemas por contestar.
@@ -468,6 +499,10 @@ async def receive_message(request: Request):
         if _is_budget_decision(text, history):
             ai_response = BUDGET_DECISION_RESPONSE
             logger.info("Budget decision intercepted (WhatsApp), returning fixed response.")
+        elif _mentions_laptop_charger(text):
+            # Intercept: cargador de portatil (Don Cargador) — servicio Kelatos, derivar
+            ai_response = LAPTOP_CHARGER_RESPONSE
+            logger.info("Laptop charger intercepted (WhatsApp), returning fixed redirect.")
         elif intent.brand and intent.brand != "dyson" and intent.brand in KNOWN_BRANDS:
             if _mentions_mobile_phone(text):
                 # Intercept: movil (iPhone, Xiaomi...) — no se repara en Kelatos, no derivar
@@ -1136,6 +1171,10 @@ async def chatwoot_webhook(request: Request):
         if _is_budget_decision(content, history):
             ai_response = BUDGET_DECISION_RESPONSE
             logger.info("Budget decision intercepted (Chatwoot), returning fixed response.")
+        elif _mentions_laptop_charger(content):
+            # Intercept: cargador de portatil (Don Cargador) — servicio Kelatos, derivar
+            ai_response = LAPTOP_CHARGER_RESPONSE
+            logger.info("Laptop charger intercepted (Chatwoot), returning fixed redirect.")
         elif intent.brand and intent.brand != "dyson" and intent.brand in KNOWN_BRANDS:
             if _mentions_mobile_phone(content):
                 # Intercept: movil (iPhone, Xiaomi...) — no se repara en Kelatos, no derivar

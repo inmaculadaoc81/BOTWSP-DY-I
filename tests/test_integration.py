@@ -1180,3 +1180,32 @@ class TestMobilePhoneIntercept:
         sent = str(_mock_external_services["whatsapp"].send_message.call_args)
         assert "no trabajamos con teléfonos móviles" in sent
         assert "649 970 128" not in sent
+
+
+class TestLaptopChargerIntercept:
+    """'Necesito un cargador para un portátil' (sin marca) hacia que el LLM
+    contestara "Esa marca no es algo que reparamos en Kelatos". Los cargadores
+    de portatil son un servicio de Kelatos (Don Cargador): derivar siempre al
+    WhatsApp general."""
+
+    def test_detects_laptop_charger(self):
+        from main import _mentions_laptop_charger
+        assert _mentions_laptop_charger("Necesito un cargador para un portátil")
+        assert _mentions_laptop_charger("teneis cargadores de ordenador?")
+        assert _mentions_laptop_charger("busco fuente de alimentación para mi laptop")
+        assert not _mentions_laptop_charger("necesito un cargador para mi Dyson V11")
+        assert not _mentions_laptop_charger("necesito un cargador")
+        assert not _mentions_laptop_charger("mi portátil no enciende")
+
+    async def test_laptop_charger_redirected(self, client, mock_intent, mock_openai_generate, _mock_external_services):
+        from intent_classifier import IntentResult
+        mock_intent.return_value = IntentResult()
+
+        resp = await client.post("/webhook", json=_whatsapp_webhook_body(
+            "34600111222", "Necesito un cargador para un portátil"))
+
+        assert resp.status_code == 200
+        mock_openai_generate.generate_response.assert_not_called()
+        sent = str(_mock_external_services["whatsapp"].send_message.call_args)
+        assert "649 970 128" in sent
+        assert "no es algo que" not in sent
