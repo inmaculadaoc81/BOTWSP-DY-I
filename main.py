@@ -244,6 +244,37 @@ def _should_send_attachment_notice(key: str) -> bool:
     return True
 
 
+# El dedup por "id" de evento (_is_duplicate_event) no detecta todos los
+# reintentos: si Chatwoot/Meta reenvian el mensaje con un id distinto (o el
+# aviso interno de "error with the agent bot" dispara un segundo
+# procesamiento), el bot volvia a clasificar y generar una respuesta de IA
+# nueva para el mismo mensaje del cliente, enviando 2-3 respuestas distintas
+# (caso real: cliente preguntó una sola vez "Hacen este tipo de arreglos?" y
+# recibió 3 respuestas con redacciones distintas). Esta ventana recuerda, por
+# conversacion, el ultimo mensaje del cliente ya atendido, para no volver a
+# procesarlo si llega de nuevo poco despues.
+_REPLY_DEBOUNCE_SECONDS = 120
+_last_replied_message: dict[str, tuple[str, float]] = {}
+
+
+def _is_already_replied(conversation_key: str, message_text: str) -> bool:
+    """True si ya se empezo a responder a este mismo mensaje del cliente en
+    esta conversacion dentro de la ventana de debounce."""
+    now = time.monotonic()
+    stale = [k for k, (_, ts) in _last_replied_message.items() if now - ts > _REPLY_DEBOUNCE_SECONDS]
+    for k in stale:
+        del _last_replied_message[k]
+    last = _last_replied_message.get(conversation_key)
+    if last is None:
+        return False
+    last_text, _ts = last
+    return last_text == message_text.strip().lower()
+
+
+def _mark_replied(conversation_key: str, message_text: str) -> None:
+    _last_replied_message[conversation_key] = (message_text.strip().lower(), time.monotonic())
+
+
 _CONDITIONAL_BUDGET_PREFIX_RE = re.compile(r"\bsi\b[^.?!,]{0,25}$")
 
 
@@ -429,6 +460,13 @@ async def receive_message(request: Request):
                     f"Revisa el historial para identificar el tema de la última consulta y saluda en consecuencia."
                 )
                 logger.info(f"Returning session detected for {sender} (gap: {gap_hours:.1f}h)")
+
+        # Evita responder dos/tres veces al mismo mensaje si llega un
+        # reintento o disparo duplicado que el dedup por id no detectó.
+        if _is_already_replied(sender, text):
+            logger.info(f"Skipping duplicate reply trigger for {sender} (same message already answered recently)")
+            return {"status": "duplicate_reply_skipped"}
+        _mark_replied(sender, text)
 
         # Save user message
         await db.save_message(sender, "user", text)
@@ -1094,6 +1132,13 @@ async def chatwoot_webhook(request: Request):
                 )
             except Exception as e:
                 logger.error(f"Error scheduling EspoCRM lead: {e}", exc_info=True)
+
+        # Evita responder dos/tres veces al mismo mensaje si llega un
+        # reintento o disparo duplicado que el dedup por id no detectó.
+        if _is_already_replied(sender_key, content):
+            logger.info(f"Skipping duplicate reply trigger for conversation {conversation_id} (same message already answered recently)")
+            return {"status": "duplicate_reply_skipped"}
+        _mark_replied(sender_key, content)
 
         # Save user message
         await db.save_message(history_key, "user", content)
