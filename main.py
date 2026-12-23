@@ -244,17 +244,34 @@ def _should_send_attachment_notice(key: str) -> bool:
     return True
 
 
+_CONDITIONAL_BUDGET_PREFIX_RE = re.compile(r"\bsi\b[^.?!,]{0,25}$")
+
+
 def _is_budget_decision(text: str, history: list[dict]) -> bool:
-    """True si el mensaje es una aceptación o rechazo de presupuesto."""
+    """True si el mensaje es una aceptación o rechazo REAL de presupuesto.
+
+    Excluye menciones condicionales/hipotéticas ("si no acepto...", "si
+    rechazo...") -- son preguntas sobre un escenario hipotético, no una
+    decisión real del cliente. Caso real: cliente pregunta "¿Cuánto cuesta
+    el diagnóstico si no acepto el presupuesto?" y luego "Y si rechazo el
+    presupuesto, ¿tengo que pagar algo por el diagnóstico?" -- el bot
+    respondía ambas veces con el mensaje de aceptar/rechazar por correo,
+    ignorando por completo la pregunta real sobre el coste del diagnóstico.
+    """
     t = text.lower()
-    if any(kw in t for kw in _BUDGET_DECISION_KEYWORDS):
-        return True
+    for kw in _BUDGET_DECISION_KEYWORDS:
+        idx = t.find(kw)
+        if idx != -1 and not _CONDITIONAL_BUDGET_PREFIX_RE.search(t[:idx]):
+            return True
     # "rechazarlo", "aceptarlo" solos necesitan contexto de presupuesto en el historial
-    if any(kw in t for kw in ["rechazarlo", "aceptarlo", "no lo quiero", "adelante"]):
+    for kw in ["rechazarlo", "aceptarlo", "no lo quiero", "adelante"]:
+        idx = t.find(kw)
+        if idx == -1 or _CONDITIONAL_BUDGET_PREFIX_RE.search(t[:idx]):
+            continue
         combined = " ".join(
             m.get("content", "") for m in (history or []) if m.get("content")
         ).lower()
-        if any(kw in combined for kw in _BUDGET_CONTEXT_KEYWORDS):
+        if any(ctx_kw in combined for ctx_kw in _BUDGET_CONTEXT_KEYWORDS):
             return True
     return False
 
